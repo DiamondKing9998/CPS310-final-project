@@ -2,7 +2,7 @@
 
 import json
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, random_meal
 
 
 def test_search_by_name_finds_partial_match():
@@ -106,3 +106,22 @@ def test_ingredient_search_no_match():
 def test_ingredient_search_empty():
     recipes = load_recipes("recipes.json")
     assert search_by_ingredient(recipes, "") == []
+
+def test_random_meal_returns_valid_recipe():
+    recipes = [
+        {"name": "Chicken Alfredo"},
+        {"name": "Turkey Taco Bowls"},
+        {"name": "Veggie Omelet"},
+    ]
+
+    assert random_meal(recipes) in recipes
+
+
+def test_random_meal_single_recipe():
+    recipes = [{"name": "Chicken Alfredo"}]
+
+    assert random_meal(recipes) == recipes[0]
+
+
+def test_random_meal_empty_collection():
+    assert random_meal([]) is None
