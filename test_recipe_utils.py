@@ -2,7 +2,7 @@
 
 import json
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient
 
 
 def test_search_by_name_finds_partial_match():
@@ -79,3 +79,30 @@ def test_load_recipes_reads_json(tmp_path):
     ]
     recipe_file.write_text(json.dumps(sample), encoding="utf-8")
     assert load_recipes(recipe_file) == sample
+
+def test_ingredient_search_match():
+    recipes = load_recipes("recipes.json")
+    results = search_by_ingredient(recipes, "chicken breast")
+    assert any(r["name"] == "Chicken Alfredo" for r in results)
+
+
+def test_ingredient_search_case_insensitive():
+    recipes = load_recipes("recipes.json")
+    assert search_by_ingredient(recipes, "CHICKEN") == \
+        search_by_ingredient(recipes, "chicken")
+
+
+def test_ingredient_search_partial():
+    recipes = load_recipes("recipes.json")
+    results = search_by_ingredient(recipes, "chick")
+    assert len(results) > 0
+
+
+def test_ingredient_search_no_match():
+    recipes = load_recipes("recipes.json")
+    assert search_by_ingredient(recipes, "xyz123") == []
+
+
+def test_ingredient_search_empty():
+    recipes = load_recipes("recipes.json")
+    assert search_by_ingredient(recipes, "") == []
