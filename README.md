@@ -49,3 +49,35 @@ python3 -m pytest -v
 ```
 
 You are expected to make your own design decisions as you extend the project during the final project.
+
+## Running with Docker
+
+Docker provides a reproducible environment for running the Recipe & Meal Planner without requiring a local Python installation.
+
+### Prerequisites
+
+- Docker installed and running.
+
+### Build the Docker image
+
+```bash
+docker build -t recipe-meal-planner:1.0 .
+```
+
+### Run the application
+
+```bash
+docker run --rm -it recipe-meal-planner:1.0
+```
+
+### Run automated tests
+
+```bash
+docker run --rm recipe-meal-planner:1.0 python -m pytest -v
+```
+
+### Container Configuration
+
+The Docker image uses Python 3.12 Slim and installs the dependencies specified in requirements.txt.
+
+The application runs as a non-root user to follow the principle of least privilege. A .dockerignore file excludes unnecessary files, virtual environments, Git history, and potentially sensitive environment files from the Docker build context.
