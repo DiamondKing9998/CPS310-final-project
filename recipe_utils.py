@@ -2,7 +2,7 @@
 
 import json
 import random
-
+from copy import deepcopy
 
 def load_config(filename):
     """Load application configuration from a JSON file."""
@@ -57,3 +57,23 @@ def random_meal(recipes):
         return None
 
     return random.choice(recipes)
+
+def scale_recipe(recipe, new_servings):
+    """Return a scaled copy of a recipe."""
+
+    if type(new_servings) is not int or new_servings <= 0:
+        raise ValueError("Servings must be a positive whole number.")
+
+    if recipe["servings"] <= 0:
+        raise ValueError("Original servings must be positive.")
+
+    scaled = deepcopy(recipe)
+
+    factor = new_servings / recipe["servings"]
+
+    scaled["servings"] = new_servings
+
+    for ingredient in scaled["ingredients"]:
+        ingredient["quantity"] *= factor
+
+    return scaled
