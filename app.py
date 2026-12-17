@@ -6,6 +6,7 @@ from recipe_utils import (
     load_recipes,
     search_by_name,
     search_by_ingredient,
+    random_meal,
 )
 
 
@@ -66,7 +67,8 @@ def main():
         print("3. Filter recipes by category")
         print("4. View recipe details")
         print("5. Search recipes by ingredient")
-        print("6. Exit")
+        print("6. Random meal suggestion")
+        print("7. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -84,10 +86,20 @@ def main():
             ingredient = input("Enter ingredient: ").strip()
             list_recipes(search_by_ingredient(recipes, ingredient))
         elif choice == "6":
+            recipe = random_meal(recipes)
+
+            if recipe is None:
+                print("No recipes available.")
+            else:
+                print("\nSuggested meal:")
+                display_recipe(recipe)
+
+        elif choice == "7":
             print("Goodbye!")
             break
+
         else:
-            print("Invalid option. Please choose 1-6.")
+            print("Invalid option. Please choose 1-7.")
 
 
 if __name__ == "__main__":
