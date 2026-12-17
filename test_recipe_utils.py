@@ -1,8 +1,8 @@
 """Tests for the starter Recipe & Meal Planner."""
 
 import json
-
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, random_meal
+import pytest
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, random_meal, scale_recipe
 
 
 def test_search_by_name_finds_partial_match():
@@ -125,3 +125,50 @@ def test_random_meal_single_recipe():
 
 def test_random_meal_empty_collection():
     assert random_meal([]) is None
+
+def sample_recipe():
+    return {
+        "name": "Test Recipe",
+        "servings": 4,
+        "ingredients": [
+            {
+                "name": "rice",
+                "quantity": 2,
+                "unit": "cups"
+            }
+        ]
+    }
+
+
+def test_scale_recipe_double():
+    result = scale_recipe(sample_recipe(), 8)
+
+    assert result["servings"] == 8
+    assert result["ingredients"][0]["quantity"] == 4
+
+
+def test_scale_recipe_half():
+    result = scale_recipe(sample_recipe(), 2)
+
+    assert result["servings"] == 2
+    assert result["ingredients"][0]["quantity"] == 1
+
+
+def test_scale_recipe_same_servings():
+    recipe = sample_recipe()
+
+    assert scale_recipe(recipe, 4) == recipe
+
+
+@pytest.mark.parametrize("servings", [0, -1, 2.5])
+def test_scale_recipe_invalid_servings(servings):
+    with pytest.raises(ValueError):
+        scale_recipe(sample_recipe(), servings)
+
+
+def test_scale_recipe_preserves_original():
+    recipe = sample_recipe()
+
+    scale_recipe(recipe, 8)
+
+    assert recipe == sample_recipe()
